@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Note App</title>
+    <meta name="description" content="A simple, responsive Note App for students with subjects, priorities, and dark/light mode. Works entirely in your browser." />
+    <meta name="theme-color" content="#a7c7e7" />
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+
+    <!-- ARIA-friendly font sizing and contrast considered in CSS -->
+  </head>
+  <body>
+    <header class="app-header" role="banner">
+      <div class="brand" aria-label="Application brand">
+        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="#a7c7e7"></circle>
+          <path d="M7 13l3 3 7-7" stroke="#2b2d42" stroke-width="2" fill="none" />
+        </svg>
+        <h1>Note App</h1>
+      </div>
+
+      <div class="controls" aria-label="Global controls">
+        <div class="search" role="search">
+          <input id="searchInput" type="search" placeholder="Search notes..." aria-label="Search notes" />
+        </div>
+
+        <div class="subject-filter" aria-label="Filter by subject">
+          <select id="subjectFilter" aria-label="Subject filter">
+            <option value="all">All subjects</option>
+            <option value="Math">Math</option>
+            <option value="Science">Science</option>
+            <option value="History">History</option>
+            <option value="Language">Language</option>
+            <option value="Art">Art</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <button id="modeToggle" class="mode-toggle" aria-pressed="false" aria-label="Toggle dark or light mode">🌙</button>
+      </div>
+    </header>
+
+    <main id="notesContainer" class="notes-grid" role="main" aria-live="polite" aria-busy="false"></main>
+
+    <!-- Full-screen note detail view -->
+    <section id="noteDetail" class="note-detail" aria-hidden="true" aria-labelledby="detailTitle">
+      <div class="note-detail-content" role="document">
+        <header class="note-detail-header">
+          <h2 id="detailTitle"></h2>
+          <div class="note-meta">
+            <span class="badge subject" id="detailSubject"></span>
+            <span class="badge priority" id="detailPriority"></span>
+          </div>
+        </header>
+        <section id="detailContent" class="note-detail-body"></section>
+        <footer class="note-detail-footer">
+          <time id="detailTime" class="note-time" datetime=""></time>
+          <div class="actions-row">
+            <button id="detailBackBtn" class="btn ghost" aria-label="Back to notes">Back</button>
+            <span class="spacer"></span>
+            <button id="detailEditBtn" class="btn primary" aria-label="Edit note">Edit</button>
+            <button id="detailDeleteBtn" class="btn danger" aria-label="Delete note">Delete</button>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <button id="addNoteBtn" class="fab" aria-label="Add a new note">+</button>
+
+    <!-- Modal dialog for create/edit -->
+    <div id="noteModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-content" role="document">
+        <header class="modal-header">
+          <h2 id="modalTitle">New Note</h2>
+          <button id="modalClose" class="icon-btn" aria-label="Close modal" data-close>✖</button>
+        </header>
+        <form id="noteForm" novalidate>
+          <div class="form-row">
+            <label for="noteTitle">Title</label>
+            <input id="noteTitle" name="title" type="text" maxlength="50" required aria-required="true" />
+            <small id="titleCounter" class="counter" aria-live="polite">0/50</small>
+          </div>
+
+          <div class="form-row">
+            <label for="noteContent">Content</label>
+            <textarea id="noteContent" name="content" rows="6" maxlength="1000" required aria-required="true"></textarea>
+            <small id="contentCounter" class="counter" aria-live="polite">0/1000</small>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-row">
+              <label for="noteSubject">Subject</label>
+              <select id="noteSubject" name="subject" required aria-required="true">
+                <option value="Math">Math</option>
+                <option value="Science">Science</option>
+                <option value="History">History</option>
+                <option value="Language">Language</option>
+                <option value="Art">Art</option>
+                <option value="Other" selected>Other</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="notePriority">Priority</label>
+              <select id="notePriority" name="priority" required aria-required="true">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+          </div>
+
+          <footer class="modal-footer">
+            <button type="button" id="cancelBtn" class="btn ghost" data-close>Cancel</button>
+            <button type="submit" id="saveBtn" class="btn primary">Save</button>
+          </footer>
+        </form>
+      </div>
+    </div>
+
+    <template id="noteCardTemplate">
+      <article class="note-card" tabindex="0" aria-selected="false">
+        <header class="note-card-header">
+          <h3 class="note-title"></h3>
+          <div class="note-meta">
+            <span class="badge subject"></span>
+            <span class="badge priority"></span>
+          </div>
+        </header>
+        <section class="note-content"></section>
+        <footer class="note-footer">
+          <time class="note-time" datetime=""></time>
+          <div class="note-actions">
+            <button class="icon-btn edit" aria-label="Edit note">✎</button>
+            <button class="icon-btn delete" aria-label="Delete note">🗑</button>
+          </div>
+        </footer>
+      </article>
+    </template>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
